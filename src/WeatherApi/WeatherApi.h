@@ -3,8 +3,11 @@
 #include <map>
 #include <string>
 #include <Arduino.h>
+#include <DataObjects/WeatherData.h>
 
-std::map<std::string, String> getWeather();
 
+namespace WeatherApi {
+    WeatherData getWeather();   
+}
 
 #endif

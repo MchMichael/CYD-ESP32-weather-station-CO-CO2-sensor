@@ -1,25 +1,28 @@
 #include <Arduino.h>
 #include <WiFi/WiFiManager.h>
 #include <string>
-#include <WeatherApi/WeatherApi.h>
-
-const int ledPin = 12; 
+#include <WeatherService/WeatherService.h>
+#include <Display/Display.h>
+#include <lvgl.h>
 
 int weatherLoopCount = 0;
 
 void setup() {
 
+  display_init();
   connectWiFi();
-  getWeather();
-  pinMode(ledPin, OUTPUT); 
+  setWeatherData(getWeather());
+  lv_timer_handler();
 }
 
 void loop() {
   weatherLoopCount ++;
 
-    Serial.println(weatherLoopCount);
   if (weatherLoopCount == 900) {
     weatherLoopCount = 0;
-    getWeather();
-  }            
+    setWeatherData(getWeather());
+    lv_timer_handler();
+  }
+          
+  delay(1000);
 }
