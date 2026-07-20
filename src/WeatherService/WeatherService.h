@@ -3,6 +3,7 @@
 #include <WeatherApi/WeatherApi.h>
 #include <DataObjects/WeatherData.h>
 
-WeatherData getWeather();
+WeatherData setupWeather();
+WeatherData loopWeather();
 
 #endif

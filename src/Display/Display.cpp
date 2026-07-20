@@ -67,5 +67,4 @@ void setWeatherData(WeatherData weatherData) {
     lv_label_set_text(ui_tMinOut, ("Tmin: " + String(weatherData.tempMinOut) + "°C").c_str());
     lv_label_set_text(ui_tMaxOut, ("Tmax: " + String(weatherData.tempMaxOut) + "°C").c_str());
 
-
 }

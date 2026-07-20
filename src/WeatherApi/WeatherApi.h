@@ -7,7 +7,7 @@
 
 
 namespace WeatherApi {
-    WeatherData getWeather();   
+    void getWeather(WeatherData* weatherData);   
 }
 
 #endif
