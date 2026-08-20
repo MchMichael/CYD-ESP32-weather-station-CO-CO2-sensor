@@ -1,24 +1,23 @@
 #include <WeatherService/WeatherService.h>
 #include <WeatherSensor/WeatherSensor.h>
 
-static WeatherData weatherData;
-static int weatherDataLoopCount = 0;
-
-WeatherData setupWeather() {
-    WeatherApi::getWeather(&weatherData);
-    setupWeatherSensor(&weatherData);
-    return weatherData;
+void setupIndoorWeather(WeatherData* weatherData) {
+    setupWeatherSensor(weatherData);
 }
 
-WeatherData loopWeather() {
+void loopIndoorWeather(WeatherData* weatherData) {
+    loopWeatherSensor(weatherData);
+}
 
-    weatherDataLoopCount++;
-    if (weatherDataLoopCount >= 900) {
-        weatherDataLoopCount = 0;
-        WeatherApi::getWeather(&weatherData);
+void loopOutdoorWeather(WeatherData* weatherData) {
+    static int fetchCount = 0;
+
+    // Same ~15-minute cadence as the original core-1 loop() this replaces
+    // (900 calls at NetworkTask's 1-second cadence), plus an immediate fetch
+    // on the very first call.
+    if (fetchCount <= 0) {
+        fetchCount = 900;
+        WeatherApi::getWeather(weatherData);
     }
-    loopWeatherSensor(&weatherData);
-
-    return weatherData;
+    fetchCount--;
 }
-

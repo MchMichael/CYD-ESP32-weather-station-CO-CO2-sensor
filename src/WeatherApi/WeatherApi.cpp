@@ -5,6 +5,9 @@
 namespace WeatherApi {
   void parseWeatherJson(WeatherData* weatherData, String jsonStr);
 
+  // Called only from NetworkTask (core 0) — see src/Tasks/NetworkTask.cpp —
+  // never from the core-1 loop(), so this blocking HTTP call can no longer
+  // stall gas monitoring/display/touch (FR-014, FR-015).
   void getWeather(WeatherData* weatherData) {
       HTTPClient http;
       http.begin(WEATHER_URL);
