@@ -3,7 +3,7 @@
 #include <ArduinoJson.h>
 
 namespace WeatherApi {
-  void parseWeatherJson(WeatherData* weatherData, String jsonStr);
+  void parseWeatherJson(WeatherData* weatherData, const String& jsonStr);
 
   // Called only from NetworkTask (core 0) — see src/Tasks/NetworkTask.cpp —
   // never from the core-1 loop(), so this blocking HTTP call can no longer
@@ -34,22 +34,26 @@ namespace WeatherApi {
     http.end();
   }
 
-  void parseWeatherJson(WeatherData* weatherData, String jsonStr) {
-
+  void parseWeatherJson(WeatherData* weatherData, const String& jsonStr) {
       JsonDocument result;
-      DeserializationError error = deserializeJson(result, jsonStr);
-
-      if (error) {
-          Serial.print("Parse error: ");
-          Serial.println(error.c_str());
+      if (DeserializationError error = deserializeJson(result, jsonStr)) {
+          Serial.printf("Weather parse error: %s\n", error.c_str());
+          return; // keep the last good values
       }
 
-      std::string datakey = std::string("geocode:") + WEATHER_GEOCODE + ";units:h";
-      weatherData->temperatureOut = result["dal"]["getSunV3CurrentObservationsUrlConfig"][datakey]["data"]["temperature"].as<float>();
-      weatherData->weatherOut = result["dal"]["getSunV3CurrentObservationsUrlConfig"][datakey]["data"]["wxPhraseLong"].as<String>();
-      weatherData->uvOut = result["dal"]["getSunV3CurrentObservationsUrlConfig"][datakey]["data"]["uvIndex"].as<float>();
-      weatherData->feelsLikeOut = result["dal"]["getSunV3CurrentObservationsUrlConfig"][datakey]["data"]["temperatureFeelsLike"].as<float>();
-      weatherData->tempMaxOut = result["dal"]["getSunV3CurrentObservationsUrlConfig"][datakey]["data"]["temperatureMax24Hour"].as<float>();
-      weatherData->tempMinOut = result["dal"]["getSunV3CurrentObservationsUrlConfig"][datakey]["data"]["temperatureMin24Hour"].as<float>();
+      const std::string datakey = std::string("geocode:") + WEATHER_GEOCODE + ";units:h";
+      JsonVariantConst data = result["dal"]["getSunV3CurrentObservationsUrlConfig"][datakey]["data"];
+      if (data.isNull()) {
+          Serial.println("Weather response has no current observations");
+          return;
+      }
+
+      weatherData->temperatureOut = data["temperature"];
+      weatherData->feelsLikeOut = data["temperatureFeelsLike"];
+      weatherData->humidityOut = data["relativeHumidity"];
+      weatherData->uvOut = data["uvIndex"];
+      weatherData->tempMaxOut = data["temperatureMax24Hour"];
+      weatherData->tempMinOut = data["temperatureMin24Hour"];
+      snprintf(weatherData->weatherOut, sizeof(weatherData->weatherOut), "%s", data["wxPhraseLong"] | "");
   }
 }

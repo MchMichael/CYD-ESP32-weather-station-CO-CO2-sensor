@@ -28,8 +28,10 @@ Hysteresis (FR-012): each boundary's falling threshold is offset from its rising
 |---|---|---|---|
 | CO | Normal → Elevated | 9 ppm | 8.55 ppm |
 | CO | Elevated → Danger | 25 ppm | 23.75 ppm |
-| CO2 | Normal → Elevated | 800 ppm | 760 ppm |
+| CO2 | Normal → Elevated | 800 ppm | 500 ppm ¹ |
 | CO2 | Elevated → Danger | 1500 ppm | 1425 ppm |
+
+¹ Deliberate exception to the 5% rule: once CO2 reaches Elevated, ventilation is considered finished only below 500 ppm (near outdoor air), so the status stays Elevated and the FR-006b "all clear" plays only then.
 
 A reading must cross back below the *falling* threshold to drop a level, and above the *rising* threshold to enter one — this is the concrete implementation of FR-012 that `AlarmController::classify` must apply.
 

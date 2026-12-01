@@ -14,7 +14,6 @@ extern "C" {
 extern void ui_Screen1_screen_init(void);
 extern void ui_Screen1_screen_destroy(void);
 extern lv_obj_t * ui_Screen1;
-extern lv_obj_t * ui_Image4;
 extern lv_obj_t * ui_Container3;
 extern lv_obj_t * ui_Label6;
 extern lv_obj_t * ui_Label13;
@@ -27,6 +26,7 @@ extern lv_obj_t * ui_co2Ins;
 extern lv_obj_t * ui_Container1;
 extern lv_obj_t * ui_tempOut;
 extern lv_obj_t * ui_feelsLikeOut;
+extern lv_obj_t * ui_humOut;
 extern lv_obj_t * ui_uvOut;
 extern lv_obj_t * ui_weatherOut;
 extern lv_obj_t * ui_tMinOut;

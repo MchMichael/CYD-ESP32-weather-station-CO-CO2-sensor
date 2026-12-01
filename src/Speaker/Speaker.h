@@ -8,4 +8,10 @@
 // xTaskCreatePinnedToCore(audioTaskFunction, ..., 0) in main.cpp (T006).
 void audioTaskFunction(void* pvParameters);
 
+// Sets up the audio output (built-in DAC2 on GPIO26 -> onboard amp ->
+// SPEAKER connector). Must be called from setup() BEFORE the AudioTask is
+// created and BEFORE Wire.begin() (setupIndoorWeather): enabling the
+// built-in DAC briefly claims GPIO25, the BME280's SCL line.
+void setupSpeaker();
+
 #endif

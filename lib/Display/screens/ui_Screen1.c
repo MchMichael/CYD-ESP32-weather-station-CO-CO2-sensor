@@ -6,7 +6,6 @@
 #include "../ui.h"
 
 lv_obj_t * ui_Screen1 = NULL;
-lv_obj_t * ui_Image4 = NULL;
 lv_obj_t * ui_Container3 = NULL;
 lv_obj_t * ui_Label6 = NULL;
 lv_obj_t * ui_Label13 = NULL;
@@ -19,6 +18,7 @@ lv_obj_t * ui_co2Ins = NULL;
 lv_obj_t * ui_Container1 = NULL;
 lv_obj_t * ui_tempOut = NULL;
 lv_obj_t * ui_feelsLikeOut = NULL;
+lv_obj_t * ui_humOut = NULL;
 lv_obj_t * ui_uvOut = NULL;
 lv_obj_t * ui_weatherOut = NULL;
 lv_obj_t * ui_tMinOut = NULL;
@@ -31,14 +31,8 @@ void ui_Screen1_screen_init(void)
 {
     ui_Screen1 = lv_obj_create(NULL);
     lv_obj_clear_flag(ui_Screen1, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
-
-    ui_Image4 = lv_img_create(ui_Screen1);
-    lv_img_set_src(ui_Image4, &ui_img_sky_png);
-    lv_obj_set_width(ui_Image4, LV_SIZE_CONTENT);   /// 480
-    lv_obj_set_height(ui_Image4, LV_SIZE_CONTENT);    /// 320
-    lv_obj_set_align(ui_Image4, LV_ALIGN_CENTER);
-    lv_obj_add_flag(ui_Image4, LV_OBJ_FLAG_ADV_HITTEST);     /// Flags
-    lv_obj_clear_flag(ui_Image4, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_set_style_bg_color(ui_Screen1, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_Screen1, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_Container3 = lv_obj_create(ui_Screen1);
     lv_obj_remove_style_all(ui_Container3);
@@ -53,8 +47,8 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_x(ui_Label6, -179);
     lv_obj_set_y(ui_Label6, -123);
     lv_obj_set_align(ui_Label6, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label6, "ISIDE");
-    lv_obj_set_style_text_color(ui_Label6, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text(ui_Label6, "INSIDE");
+    lv_obj_set_style_text_color(ui_Label6, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_Label6, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_decor(ui_Label6, LV_TEXT_DECOR_NONE, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_Label6, &lv_font_montserrat_26, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -66,7 +60,7 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_y(ui_Label13, -123);
     lv_obj_set_align(ui_Label13, LV_ALIGN_CENTER);
     lv_label_set_text(ui_Label13, "OUTSIDE");
-    lv_obj_set_style_text_color(ui_Label13, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_Label13, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_Label13, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_decor(ui_Label13, LV_TEXT_DECOR_NONE, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_Label13, &lv_font_montserrat_26, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -86,7 +80,7 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_x(ui_tempIns, 5);
     lv_obj_set_y(ui_tempIns, 10);
     lv_label_set_text(ui_tempIns, "TEMP: 25°C");
-    lv_obj_set_style_text_color(ui_tempIns, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_tempIns, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_tempIns, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_tempIns, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -96,7 +90,7 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_x(ui_humIns, 5);
     lv_obj_set_y(ui_humIns, 45);
     lv_label_set_text(ui_humIns, "HUMIDITY: 50%");
-    lv_obj_set_style_text_color(ui_humIns, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_humIns, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_humIns, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_humIns, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -106,7 +100,7 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_x(ui_pressureIns, 5);
     lv_obj_set_y(ui_pressureIns, 80);
     lv_label_set_text(ui_pressureIns, "PRESSURE: 760mm");
-    lv_obj_set_style_text_color(ui_pressureIns, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_pressureIns, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_pressureIns, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_pressureIns, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -116,7 +110,7 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_x(ui_coIns, 5);
     lv_obj_set_y(ui_coIns, 115);
     lv_label_set_text(ui_coIns, "CO2: 500ppm");
-    lv_obj_set_style_text_color(ui_coIns, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_coIns, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_coIns, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_coIns, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -126,7 +120,7 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_x(ui_co2Ins, 5);
     lv_obj_set_y(ui_co2Ins, 150);
     lv_label_set_text(ui_co2Ins, "CO: 500ppm");
-    lv_obj_set_style_text_color(ui_co2Ins, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_co2Ins, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_co2Ins, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_co2Ins, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -145,7 +139,7 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_x(ui_tempOut, 5);
     lv_obj_set_y(ui_tempOut, 10);
     lv_label_set_text(ui_tempOut, "TEMP: 25°C");
-    lv_obj_set_style_text_color(ui_tempOut, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_tempOut, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_tempOut, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_tempOut, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -153,19 +147,29 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_width(ui_feelsLikeOut, LV_SIZE_CONTENT);   /// 1
     lv_obj_set_height(ui_feelsLikeOut, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_x(ui_feelsLikeOut, 5);
-    lv_obj_set_y(ui_feelsLikeOut, 45);
+    lv_obj_set_y(ui_feelsLikeOut, 43);
     lv_label_set_text(ui_feelsLikeOut, "FEELS LIKE: 35°C");
-    lv_obj_set_style_text_color(ui_feelsLikeOut, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_feelsLikeOut, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_feelsLikeOut, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_feelsLikeOut, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    ui_humOut = lv_label_create(ui_Container1);
+    lv_obj_set_width(ui_humOut, LV_SIZE_CONTENT);   /// 1
+    lv_obj_set_height(ui_humOut, LV_SIZE_CONTENT);    /// 1
+    lv_obj_set_x(ui_humOut, 5);
+    lv_obj_set_y(ui_humOut, 76);
+    lv_label_set_text(ui_humOut, "HUMIDITY: 75%");
+    lv_obj_set_style_text_color(ui_humOut, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_opa(ui_humOut, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_humOut, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_uvOut = lv_label_create(ui_Container1);
     lv_obj_set_width(ui_uvOut, LV_SIZE_CONTENT);   /// 1
     lv_obj_set_height(ui_uvOut, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_x(ui_uvOut, 5);
-    lv_obj_set_y(ui_uvOut, 80);
+    lv_obj_set_y(ui_uvOut, 109);
     lv_label_set_text(ui_uvOut, "UV: 7");
-    lv_obj_set_style_text_color(ui_uvOut, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_uvOut, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_uvOut, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_uvOut, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -173,9 +177,9 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_width(ui_weatherOut, LV_SIZE_CONTENT);   /// 1
     lv_obj_set_height(ui_weatherOut, LV_SIZE_CONTENT);    /// 2
     lv_obj_set_x(ui_weatherOut, 5);
-    lv_obj_set_y(ui_weatherOut, 115);
+    lv_obj_set_y(ui_weatherOut, 142);
     lv_label_set_text(ui_weatherOut, "SUNNY");
-    lv_obj_set_style_text_color(ui_weatherOut, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_weatherOut, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_weatherOut, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_weatherOut, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -183,9 +187,9 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_width(ui_tMinOut, LV_SIZE_CONTENT);   /// 1
     lv_obj_set_height(ui_tMinOut, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_x(ui_tMinOut, 5);
-    lv_obj_set_y(ui_tMinOut, 150);
+    lv_obj_set_y(ui_tMinOut, 175);
     lv_label_set_text(ui_tMinOut, "Tmin: 16°C");
-    lv_obj_set_style_text_color(ui_tMinOut, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_tMinOut, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_tMinOut, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_tMinOut, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -193,9 +197,9 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_width(ui_tMaxOut, LV_SIZE_CONTENT);   /// 1
     lv_obj_set_height(ui_tMaxOut, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_x(ui_tMaxOut, 5);
-    lv_obj_set_y(ui_tMaxOut, 185);
+    lv_obj_set_y(ui_tMaxOut, 208);
     lv_label_set_text(ui_tMaxOut, "Tmax: 30°C");
-    lv_obj_set_style_text_color(ui_tMaxOut, lv_color_hex(0x3A1616), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui_tMaxOut, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_tMaxOut, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_tMaxOut, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
@@ -207,7 +211,6 @@ void ui_Screen1_screen_destroy(void)
 
     // NULL screen variables
     ui_Screen1 = NULL;
-    ui_Image4 = NULL;
     ui_Container3 = NULL;
     ui_Label6 = NULL;
     ui_Label13 = NULL;
@@ -220,6 +223,7 @@ void ui_Screen1_screen_destroy(void)
     ui_Container1 = NULL;
     ui_tempOut = NULL;
     ui_feelsLikeOut = NULL;
+    ui_humOut = NULL;
     ui_uvOut = NULL;
     ui_weatherOut = NULL;
     ui_tMinOut = NULL;

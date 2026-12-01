@@ -25,7 +25,9 @@ struct AlarmState {
           levelWhenSilenced(SeverityLevel::NORMAL) {}
 };
 
-enum class AudioCommandType { PLAY_TONE, STOP_TONE, PLAY_NOTIFICATION, SILENCE_ALL };
+// CHIRP: one short "trouble" beep (sensor fault), never interrupts an
+// alarm tone or a spoken notification.
+enum class AudioCommandType { PLAY_TONE, STOP_TONE, PLAY_NOTIFICATION, SILENCE_ALL, CHIRP };
 
 // Queue message, MainTask (core 1) -> AudioTask (core 0). AudioTask has no
 // alarm business logic of its own; it only executes these commands.
